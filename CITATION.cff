@@ -2,7 +2,7 @@ cff-version: 1.2.0
 #message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "Sherwin Carlquist Publications Dataset"
-abstract: "Comprehensive bibliographic metadata for 344 scientific publications by botanist Sherwin Carlquist (1930-2021), spanning 1956-2021. The dataset documents his contributions to plant systematics, wood anatomy, island biogeography, and evolutionary biology. Metadata follows Citation Style Language (CSL-JSON) and Dublin Core standards. Includes companion lookup tables for journals and co-authors with Wikidata identifiers."
+abstract: "Comprehensive bibliographic metadata for 346 scientific publications by botanist Sherwin Carlquist (1930-2021), spanning 1956-2021. The dataset documents his contributions to plant systematics, wood anatomy, island biogeography, and evolutionary biology. Metadata follows Citation Style Language (CSL-JSON) and Dublin Core standards. Includes companion lookup tables for journals and co-authors with Wikidata identifiers."
 authors:
   - family-names: "Best"
     given-names: "Jason H."

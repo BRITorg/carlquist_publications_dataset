@@ -5,7 +5,7 @@ status: draft
 type: bibliography
 holder: Botanical Research Institute of Texas (BRIT)
 summary: Bibliography of Sherwin Carlquist (1930-2021) with lookup tables for journals and co-authors.
-extent: 346 publications, 48 journals, 72 co-authors (CSV row counts at v2.2, checked 2026-11-17)
+extent: 346 publications, 48 journals, 72 authors including Carlquist (CSV row counts at v2.2, checked 2026-11-17)
 date_range: 1956-2021 (not re-checked at v2.2)
 geography: not applicable
 taxa: not recorded

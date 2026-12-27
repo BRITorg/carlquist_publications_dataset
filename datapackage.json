@@ -9,7 +9,7 @@
     }
   ],
   "title": "Sherwin Carlquist Publications Dataset",
-  "description": "Comprehensive bibliographic metadata for 344 scientific publications by botanist Sherwin Carlquist (1930-2021), spanning his career from 1956 through his later works. Includes companion lookup tables for journals and co-authors with Wikidata identifiers.",
+  "description": "Comprehensive bibliographic metadata for 346 scientific publications by botanist Sherwin Carlquist (1930-2021), spanning his career from 1956 through his later works. Includes companion lookup tables for journals and co-authors with Wikidata identifiers.",
   "version": "2.2",
   "contributors": [
     {
@@ -60,7 +60,7 @@
       "name": "carlquist_publications",
       "path": "carlquist_publications.csv",
       "title": "Carlquist Publications",
-      "description": "Main bibliographic dataset. One record per publication. All 344 publications include Sherwin Carlquist as author or co-author.",
+      "description": "Main bibliographic dataset. One record per publication. All 346 publications include Sherwin Carlquist as author or co-author.",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
@@ -334,8 +334,8 @@
     {
       "name": "carlquist_authors",
       "path": "carlquist_authors.csv",
-      "title": "Carlquist Co-Authors",
-      "description": "Lookup table of all co-authors appearing in the publications dataset, with name variants and Wikidata identifiers.",
+      "title": "Carlquist Publication Authors",
+      "description": "Lookup table of all authors appearing in the publications dataset (Sherwin Carlquist and his co-authors), with name variants and Wikidata identifiers.",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {

@@ -268,7 +268,7 @@ Lookup table of all journals represented in the publications dataset. 48 records
 
 ### carlquist_authors.csv
 
-Lookup table of all co-authors appearing in the publications dataset, with name variants and Wikidata identifiers. 73 records. Sherwin Carlquist himself is not included as he is the subject of the dataset.
+Lookup table of all authors appearing in the publications dataset, with name variants and Wikidata identifiers. 72 records: Sherwin Carlquist himself plus 71 co-authors.
 
 #### author-as-cited
 - **Description:** Author name exactly as it appears in the `author` field of carlquist_publications.csv

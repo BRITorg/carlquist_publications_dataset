@@ -14,7 +14,7 @@ This dataset includes the following files:
 
 - **carlquist_publications.csv** - Main bibliographic data in CSV format (346 records, 22 fields)
 - **carlquist_journals.csv** - Companion journal lookup table (48 records)
-- **carlquist_authors.csv** - Companion co-author lookup table (73 records)
+- **carlquist_authors.csv** - Companion author lookup table (72 records: Carlquist plus 71 co-authors)
 - **datapackage.json** - Frictionless Data descriptor for all three CSVs
 - **DATA_DICTIONARY.md** - Complete field definitions and metadata documentation
 - **MAINTENANCE_NOTES.md** - Maintainer notes: identifier pitfalls, editing hazards, and which source to trust when records disagree

@@ -200,6 +200,68 @@ def print_validation_report(passed: bool, errors: list[str], warnings: list[str]
     print()
 
 
+# Counts quoted in prose. Each file must mention each listed count at least once,
+# and every mention must match the CSV. "Version History" sections are skipped
+# because they record past counts. The lookbehind skips "post-2000 publications".
+PUBLICATIONS_RE = r"(?<![-\d])(\d+) (?:scientific )?publications\b"
+JOURNALS_RE = r"(\d+) journals\b"
+PROSE_COUNTS = {
+    "CITATION.cff": {"publications": [PUBLICATIONS_RE]},
+    ".zenodo.json": {"publications": [PUBLICATIONS_RE]},
+    "datapackage.json": {"publications": [PUBLICATIONS_RE]},
+    "dataset_metadata.json": {"publications": [PUBLICATIONS_RE]},
+    "README.md": {
+        "publications": [PUBLICATIONS_RE],
+        "journals": [JOURNALS_RE, r"journal lookup table \((\d+) records"],
+        "authors": [r"(\d+) author records", r"author lookup table \((\d+) records"],
+    },
+    "DATA_DICTIONARY.md": {
+        "publications": [PUBLICATIONS_RE],
+        "journals": [JOURNALS_RE],
+        "authors": [r"(\d+) author records", r"(\d+) records: Sherwin Carlquist"],
+    },
+    "docs/collections/carlquist-publications.md": {
+        "publications": [PUBLICATIONS_RE],
+        "journals": [JOURNALS_RE],
+        "authors": [r"(\d+) authors\b"],
+    },
+}
+
+
+def count_csv_records(filename: str) -> int:
+    """Number of data rows (excluding the header) in a CSV at the repo root."""
+    with (REPO_ROOT / filename).open(encoding="utf-8", newline="") as f:
+        return sum(1 for _ in csv.DictReader(f))
+
+
+def check_prose_counts() -> bool:
+    """Check publication, journal and author counts quoted in descriptive text."""
+    actual = {
+        "publications": count_csv_records("carlquist_publications.csv"),
+        "journals": count_csv_records("carlquist_journals.csv"),
+        "authors": count_csv_records("carlquist_authors.csv"),
+    }
+    print("\nChecking counts quoted in text (actual CSVs: "
+          + ", ".join(f"{n} {label}" for label, n in actual.items()) + ")...\n")
+
+    ok = True
+    for fname, labels in PROSE_COUNTS.items():
+        text = (REPO_ROOT / fname).read_text(encoding="utf-8")
+        text = re.sub(r"^## Version History\n.*?(?=^## |\Z)", "", text, flags=re.MULTILINE | re.DOTALL)
+        for label, patterns in labels.items():
+            for pattern in patterns:
+                found = {int(n) for n in re.findall(pattern, text)}
+                if not found:
+                    print(f"{fname}: {label} ✗ — pattern not found: {pattern}")
+                    ok = False
+                elif found != {actual[label]}:
+                    print(f"{fname}: {label} ✗ — found {sorted(found)}, CSV has {actual[label]}")
+                    ok = False
+                else:
+                    print(f"{fname}: {label}={actual[label]} ✓")
+    return ok
+
+
 def check_csv_counts():
     """Check actual CSV record/field counts against documented values."""
     import csv
@@ -257,6 +319,9 @@ def check_csv_counts():
         else:
             print(f"DATA_DICTIONARY.md:     {label} ✗ — found {m.group(1)}, CSV has {expected}")
             ok = False
+
+    if not check_prose_counts():
+        ok = False
 
     print()
     if ok:

@@ -5,6 +5,21 @@ All notable changes to this dataset will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- "Origins and Nature of Vessels in Monocotyledons. 14" (Q139119369): added the
+  missing volume, issue and pages, 32(4):493-502, verified against Crossref.
+- `DATA_DICTIONARY.md`: the `carlquist_authors.csv` section said the table had 73
+  records and excluded Carlquist. It has 72 records: Carlquist plus 71 co-authors.
+- `README.md`, `datapackage.json` and `docs/collections/carlquist-publications.md`:
+  same correction to the author table's record count, title or description.
+- `datapackage.json`, `.zenodo.json` and `CITATION.cff`: descriptions still said 344
+  publications; corrected to 346.
+- `tools/bump_version.py --check` now also verifies the publication, journal and
+  author counts quoted in descriptive text, which is how the errors above went
+  unnoticed. Previously it checked only a few specific count fields.
+
 ## [2.2] - 2026-11-17
 
 Changes in this version came out of an independent reconciliation: a separate

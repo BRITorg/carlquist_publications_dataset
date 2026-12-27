@@ -51,6 +51,14 @@ record differences where ours is correct in `notes/crossref_reviewed.csv`.
 - [ ] Wikidata: Q139119369 also lacks volume (P478), issue (P433) and pages (P304). Carry
       over any other corrections above. Jason submits Wikidata edits himself.
 
+## Maintenance
+
+- [ ] Update the GitHub Actions built for Node.js 20, which GitHub is phasing out (warning
+      seen 2026-12-27; they still work): `actions/checkout@v4` in `dataset-checks.yml` and
+      `zenodo-subjects.yml`, and `actions/setup-python@v5` in `dataset-checks.yml`. Move to
+      the current major versions. The push itself tests `dataset-checks.yml`, but
+      `zenodo-subjects.yml` only runs on a release, so check that run closely afterward.
+
 ## On hold: waiting for details from Jason
 
 - [ ] Q138774549, Tarweeds and Silverswords (2003): Carlquist, Baldwin and Carr are listed

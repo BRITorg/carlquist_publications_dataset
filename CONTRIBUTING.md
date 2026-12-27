@@ -13,7 +13,8 @@ you've found a single publication that isn't in the dataset yet.
 |---|---|
 | `tools/add_publication.py` | Draft a Wikidata QuickStatements block for one new record, then produce the finished CSV row once the item exists |
 | `tools/qs_common.py` | Shared QuickStatements-building logic used by `add_publication.py` and `generate_qs_multiauthor.py` — not run directly |
-| `tools/bump_version.py` | Version/date/count consistency check and version bump |
+| `tools/bump_version.py` | Version/date/count/coverage consistency check, data validation and version bump |
+| `tools/crossref_compare.py` | Report where volume, issue or pages differ from Crossref; changes nothing |
 | `tools/new_publication.example.json` | Template for the `--json` input to `add_publication.py` |
 
 ## Checklist
@@ -69,7 +70,10 @@ python3 add_publication.py finalize --json new_record.json --wikidata-id Q123456
 ```
 
 This prints the exact row that will be appended — check it, then re-run with
-`--write` to actually append it to `carlquist_publications.csv`.
+`--write` to actually append it to `carlquist_publications.csv`. `--write` is refused
+if a journal article has no volume or pages, or a chapter has no pages. Use
+`--allow-incomplete` only if you will fill them in later: `bump_version.py --check`
+fails until you do.
 
 - [ ] If the journal or an author was new (added to their lookup table in step 3),
   double check that row was added correctly too.
@@ -89,7 +93,9 @@ python3 tools/bump_version.py --check
 source .venv/bin/activate && frictionless validate datapackage.json
 ```
 
-Both must pass clean. Then commit and push.
+Both must pass clean. If the record has a DOI, also run
+`python3 tools/crossref_compare.py` and resolve anything it reports for the new record.
+Then commit and push.
 
 ### 9. Publish the release (if this is going out to Zenodo now)
 

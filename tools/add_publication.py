@@ -17,7 +17,8 @@ Two modes:
   finalize  Given the same fields plus the wikidata-id you got back from
             running the QuickStatements batch, print the exact CSV row to
             append. Only writes to carlquist_publications.csv if --write is
-            passed; otherwise it's a dry run.
+            passed; otherwise it's a dry run. --write is refused while the
+            volume or pages are blank, unless --allow-incomplete is given.
 
 Record fields are supplied via a JSON file (--json) and/or individual
 --field flags, which override the JSON. See tools/new_publication.example.json
@@ -97,6 +98,12 @@ def check_duplicate_title(title: str) -> list:
     return warnings
 
 
+def check_missing_details(record: dict) -> list:
+    """Return the names of blank fields this publication type should have."""
+    required = {"article-journal": ["volume", "page"], "chapter": ["page"]}
+    return [f for f in required.get(record["type"], []) if not record[f].strip()]
+
+
 def fill_journal_issns(record: dict, journal_issns: dict) -> None:
     """Auto-fill container-ISSN/eISSN from the journal lookup if not already set."""
     issn, eissn = journal_issns.get(record.get("container-title", "").strip(), ("", ""))
@@ -116,6 +123,7 @@ def cmd_draft(args):
     warnings = check_duplicate_title(record["title"])
     lines, qs_warnings = build_create_block(record, journals, authors)
     warnings += qs_warnings
+    warnings += [f"Missing {f} — find it before creating the Wikidata item" for f in check_missing_details(record)]
 
     if warnings:
         print("--- Warnings (review before submitting) ---", file=sys.stderr)
@@ -143,7 +151,9 @@ def cmd_finalize(args):
     if record.get("openalex-id"):
         record["openalex-url"] = f"https://openalex.org/{record['openalex-id']}"
 
+    missing = check_missing_details(record)
     warnings = check_duplicate_title(record["title"])
+    warnings += [f"Missing {f}" for f in missing]
     for w in warnings:
         print(f"WARNING: {w}", file=sys.stderr)
 
@@ -165,6 +175,12 @@ def cmd_finalize(args):
 
     print("--- CSV row ---", file=sys.stderr)
     print(row_text, end="")
+
+    if args.write and missing and not args.allow_incomplete:
+        print(f"\nERROR: not written — missing {', '.join(missing)}. Add the value(s), or pass "
+              "--allow-incomplete to write the row anyway (bump_version.py --check will still "
+              "fail until they are filled in).", file=sys.stderr)
+        sys.exit(1)
 
     if args.write:
         with PUBLICATIONS_CSV.open("a", newline="", encoding="utf-8") as f:
@@ -192,6 +208,7 @@ def main():
     add_common_field_args(p_final)
     p_final.add_argument("--wikidata-id", required=True, help="QID returned after running the QuickStatements batch")
     p_final.add_argument("--write", action="store_true", help="Actually append the row to carlquist_publications.csv")
+    p_final.add_argument("--allow-incomplete", action="store_true", help="Write the row even if volume or pages are blank")
     p_final.set_defaults(func=cmd_finalize)
 
     args = parser.parse_args()

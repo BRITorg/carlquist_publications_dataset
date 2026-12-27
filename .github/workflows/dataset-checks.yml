@@ -1,0 +1,24 @@
+name: Dataset checks
+
+# Verifies versions, counts, coverage figures and data on every change, so that
+# documentation cannot drift from the CSVs unnoticed before a release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install frictionless==5.18.1
+      - run: python tools/bump_version.py --check

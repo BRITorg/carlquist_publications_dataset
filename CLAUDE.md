@@ -24,12 +24,13 @@ by hand as part of the release, or it silently falls behind.
 | `MAINTENANCE_NOTES.md` | Gotchas: Wikidata/OpenAlex traps, CSV hazards, source reliability |
 | `CHANGELOG.md` | Version history (Keep a Changelog format) |
 | `TODO.md` | Open work and data questions; read before starting a new version |
-| `notes/` | Supporting material for `TODO.md` (Crossref comparison script and results) |
+| `notes/` | Supporting material for `TODO.md` (saved Crossref comparison, and reviewed differences) |
 | `CITATION.cff` | Machine-readable citation (CFF 1.2.0) |
 | `dataset_metadata.json` | Technical metadata |
 | `.zenodo.json` | Zenodo deposit metadata |
 | `TROUBLESHOOTING.md` | Excel/import guidance for users |
 | `tools/bump_version.py` | Script to update version/date across all files |
+| `tools/crossref_compare.py` | Reports volume/issue/page differences from Crossref (changes nothing) |
 
 ## Version-Tracked Fields
 
@@ -70,7 +71,16 @@ Use `bump_version.py` to handle steps 2–3 automatically.
 
 ### Before publishing to Zenodo:
 - [ ] `TODO.md` reviewed: items for this version done or deliberately deferred
-- [ ] All version-tracked fields are consistent (run `python3 tools/bump_version.py --check`)
+- [ ] `env/bin/python tools/bump_version.py --check` passes (exit code 0). It covers versions,
+      dates, record and field counts, every coverage percentage in the documentation, and
+      journal articles missing a volume or pages.
+      When it reports ✗, correct the text (or the pattern, if a sentence was reworded).
+- [ ] The "Dataset checks" GitHub Action is green for the release commit. It runs the same
+      check on every push, so do not tag a commit where it failed.
+- [ ] `python3 tools/crossref_compare.py` run (about 30 seconds) and its report reviewed. Check
+      each conflict against the article: correct our value, or if ours is right, add a line
+      to `notes/crossref_reviewed.csv` so it is not reported again. This is not part of the
+      GitHub Action, so it has to be run by hand.
 - [ ] `frictionless validate datapackage.json` passes with no errors
 - [ ] `CHANGELOG.md` has an entry for this version with meaningful descriptions
 - [ ] Record count in `README.md`, `DATA_DICTIONARY.md`, `dataset_metadata.json` matches CSV row count

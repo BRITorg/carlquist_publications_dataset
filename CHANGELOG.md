@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - "Origins and Nature of Vessels in Monocotyledons. 14" (Q139119369): added the
   missing volume, issue and pages, 32(4):493-502, verified against Crossref.
+- "A New Species of Scaevola (Goodeniaceae) from Tahiti" (Q55808962): added the missing
+  first page, 469.
 - `DATA_DICTIONARY.md`: the `carlquist_authors.csv` section said the table had 73
   records and excluded Carlquist. It has 72 records: Carlquist plus 71 co-authors.
 - `README.md`, `datapackage.json` and `docs/collections/carlquist-publications.md`:
@@ -18,11 +20,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   publications; corrected to 346.
 - `README.md`, `DATA_DICTIONARY.md` and `datapackage.json`: DOI coverage was given as
   about 40%; it is 80% (276 of 346 records).
-- `README.md`: ISSN and eISSN coverage corrected from about 80% and 40% to 95% and 91%
-  of journal articles (310 and 296 of 326).
+- `README.md`: field coverage percentages and the breakdown by publication type
+  recalculated from the CSV. The largest errors were eISSN (about 40%, now 91% of journal
+  articles), issue (about 85%, now 63% of journal articles) and ISBN (100% of books, now
+  80% of books and chapters).
+- `DATA_DICTIONARY.md`: ISBN/OCLC coverage statement recalculated.
 - `tools/bump_version.py --check` now also verifies the publication, journal and
   author counts quoted in descriptive text, which is how the errors above went
   unnoticed. Previously it checked only a few specific count fields.
+- `tools/bump_version.py --check` also verifies every coverage percentage in the
+  documentation, exits with an error code on any mismatch, and blocks `--release`.
+
+### Added
+- `.github/workflows/dataset-checks.yml`: runs the full check on every push to `main` and
+  on pull requests.
+- `tools/bump_version.py --check` reports an error for journal articles without a volume or
+  pages, and for chapters without pages. `tools/add_publication.py` warns about the same
+  blanks and will not write the row unless `--allow-incomplete` is given.
+- `tools/crossref_compare.py`: reports where volume, issue or pages differ from Crossref.
+  Differences confirmed as correct here are listed in `notes/crossref_reviewed.csv`.
 
 ## [2.2] - 2026-11-17
 

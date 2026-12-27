@@ -1,25 +1,104 @@
-DOIs 276 returned 276 not returned []
-== volume fillable 0 []
-   differs
-   1
-   ('Q139077381', 'Aliso', '19', '18')
-== issue fillable 84 [('Q139077127', '6'), ('Q139077128', '8'), ('Q139077129', '9'), ('Q139077130', '4'), ('Q139077131', '2'), ('Q139077132', '4'), ('Q46082808', '1'), ('Q44838324', '4'), ('Q55809034', '4'), ('Q139107733', '4'), ('Q55756150', '2'), ('Q125801226', '7'), ('Q139077133', '7'), ('Q139107736', '2'), ('Q139119298', '3'), ('Q139077134', '6'), ('Q138654440', '6'), ('Q139106797', '4'), ('Q70618524', '5'), ('Q139107739', '5'), ('Q28955298', '3'), ('Q139077135', '10'), ('Q139077136', '4'), ('Q139077458', '4'), ('Q139119302', '4'), ('Q139119306', '3-4'), ('Q139077138', '12'), ('Q139077139', '4'), ('Q139106802', '1'), ('Q139119311', '3'), ('Q139077140', '11'), ('Q139077141', '6'), ('Q139106804', '1'), ('Q139106805', '3'), ('Q139077535', '4'), ('Q139119319', '3'), ('Q139077460', '3'), ('Q110444062', '2'), ('Q139119320', '3'), ('Q139119322', '11'), ('Q139119323', '2'), ('Q139119324', '2'), ('Q139119325', '6'), ('Q139119326', '9'), ('Q139119327', '9'), ('Q139077461', '1'), ('Q139077463', '1'), ('Q139119331', '4'), ('Q139077536', '1'), ('Q46232434', '5'), ('Q125687424', '1'), ('Q139119335', '2'), ('Q84389934', '7'), ('Q139077538', '2'), ('Q139077539', '4'), ('Q100711189', '2'), ('Q139119340', '2'), ('Q41646331', '4'), ('Q28958716', '2'), ('Q139107741', '1'), ('Q139077540', '2'), ('Q139119343', '1'), ('Q41719480', '2'), ('Q28958853', '1'), ('Q56610387', '4'), ('Q139077542', '2'), ('Q33931393', '2'), ('Q100375732', '2'), ('Q139077465', '1'), ('Q139077466', '1'), ('Q139077470', '2'), ('Q139119354', '1'), ('Q100375789', '3'), ('Q139077471', '3'), ('Q33923083', '7'), ('Q60697050', '3'), ('Q139119359', '2'), ('Q129167808', '4'), ('Q139077472', '2'), ('Q125932344', '1'), ('Q139077474', '4'), ('Q100375496', '4'), ('Q112801713', '3'), ('Q112801712', '4')]
-   differs
-   1
-   ('Q139107740', 'International Journal of Plant', '6', 'S6')
-== page fillable 1 [('Q55808962', '469')]
-   differs
-   13
-   ('Q131858131', 'Aliso', '527-546', '524-546')
-   ('Q139381862', 'The Biology of Vines', '53-71', '53-72')
-   ('Q139119317', 'Aliso', '487-498', '487-489')
-   ('Q139106804', 'IAWA Bulletin', '3-36', '3-16')
-   ('Q139119325', 'Nordic Journal of Botany', '637-642', '637-641')
-   ('Q139077376', 'Aliso', '127-153', '137-153')
-   ('Q125687424', 'Botanical Journal of the Linne', '71-96', '71-86')
-   ('Q84389934', 'American Journal of Botany', '1028-1932', '1028-1032')
-   ('Q139119341', 'International Journal of Plant', '183-191', 'S183-S191')
-   ('Q41719480', 'American Journal of Botany', '76-181', '176-181')
-   ('Q139119358', 'Brittonia', '278-291', '276-291')
-   ('Q56167064', 'American Fern Journal', '25-37', '199-211')
-   ('Q139077513', 'Brittonia', '488-495', '477-495')
+Compared 276 of 276 records with DOIs.
+
+Conflicts (15): QID | field | ours | Crossref | title
+  Q131858131 | page | 527-546 | 524-546 | Wood Anatomy of Hydrophyllaceae. II. Genera Other Than Eriod
+  Q139381862 | page | 53-71 | 53-72 | Anatomy of Vine and Liana Stems: A Review and Synthesis
+  Q139119317 | page | 487-498 | 487-489 | Nonglandular Trichomes of Californian and Hawaiian Tarweeds
+  Q139106804 | page | 3-36 | 3-16 | Wood Anatomy and Stem of Chloranthus; Summary of Wood Anatom
+  Q139119325 | page | 637-642 | 637-641 | Vessel Origin in Cabomba
+  Q139107740 | issue | 6 | S6 | Wood, Bark, and Stem Anatomy of Gnetales: A Summary
+  Q139077376 | page | 127-153 | 137-153 | Wood Anatomy of Portulacaceae and Hectorellaceae: Ecological
+  Q125687424 | page | 71-96 | 71-86 | Origins and Nature of Vessels in Monocotyledons 5. Araceae S
+  Q84389934 | page | 1028-1932 | 1028-1032 | SEM Studies on Vessels of Ferns. 9. Dicranopteris (Gleicheni
+  Q139077381 | volume | 19 | 18 | Wood and Bark Anatomy of Schisandraceae: Implications for Ph
+  Q139119341 | page | 183-191 | S183-S191 | Floral Development of Nelumbo nucifera (Nelumbonaceae)
+  Q41719480 | page | 76-181 | 176-181 | SEM Studies on Vessels in Ferns. 17. Psilotaceae
+  Q139119358 | page | 278-291 | 276-291 | Wood Anatomy of Gentianaceae, Tribe Helieae, in Relation to 
+  Q56167064 | page | 25-37 | 199-211 | Tracheary Elements in Ferns: New Techniques, Observations, a
+  Q139077513 | page | 488-495 | 477-495 | Interxylary Phloem: Diversity and Functions
+
+Blank here, present in Crossref (84): QID | field | Crossref | title
+  Q139077127 | issue | 6 | On the Occurrence of Intercellular Pectic Warts in Composita
+  Q139077128 | issue | 8 | Leaf Anatomy and Ontogeny in Argyroxiphium and Wilkesia (Com
+  Q139077129 | issue | 9 | Structure and Ontogeny of Glandular Trichomes of Madinae (Co
+  Q139077130 | issue | 4 | Glandular Structures of Holocarpha and Their Ontogeny
+  Q139077131 | issue | 2 | The Leaf of Calycadenia and its Glandular Appendages
+  Q139077132 | issue | 4 | Ontogeny and Comparative Anatomy of Thorns of Hawaiian Lobel
+  Q46082808 | issue | 1 | The Biota of Long-Distance Dispersal. II. Loss of Dispersibi
+  Q44838324 | issue | 4 | The Biota of Long-Distance Dispersal. IV. Genetic Systems in
+  Q55809034 | issue | 4 | The Systematics and Anatomy of Gongylocarpus (Onagraceae)
+  Q139107733 | issue | 4 | Island Biology: We've Only Just Begun
+  Q55756150 | issue | 2 | Alexgeorgea, A Bizarre New Genus of Restionaceae from Wester
+  Q125801226 | issue | 7 | Wood Anatomy of Roridulaceae: Ecological and Phylogenetic Im
+  Q139077133 | issue | 7 | Ecological Factors in Wood Evolution: A Floristic Approach
+  Q139107736 | issue | 2 | Wood Anatomy of Grubbiaceae
+  Q139119298 | issue | 3 | Wood Anatomy of Penaeaceae (Myrtales): Comparative, Phylogen
+  Q139077134 | issue | 6 | Wood Anatomy of Tremandraceae: Phylogenetic and Ecological I
+  Q138654440 | issue | 6 | Types of Cambial Activity and Wood Anatomy of Stylidium (Sty
+  Q139106797 | issue | 4 | Wood Anatomy of Cephalotaceae
+  Q70618524 | issue | 5 | The Use of Ethylenediamine in Softening Hard Plant Structure
+  Q139107739 | issue | 5 | Wood Anatomy of Buxaceae: Correlations with Ecology and Phyl
+  Q28955298 | issue | 3 | Wood Anatomy of Dipsacaceae
+  Q139077135 | issue | 10 | Wood Anatomy of Illicium (Illiciaceae): Phylogenetic, Ecolog
+  Q139077136 | issue | 4 | Wood Anatomy of Bubbia (Winteraceae), with Comments on Origi
+  Q139077458 | issue | 4 | Wood and Stem Anatomy of Lardizabalaceae, with Comments on t
+  Q139119302 | issue | 4 | A Comparison of the Ecological Wood Anatomy of the Floras of
+  Q139119306 | issue | 3-4 | Wood Anatomy of Staphyleaceae: Ecology, Statistical Correlat
+  Q139077138 | issue | 12 | Presence of Vessels in Wood of Sarcandra (Chloranthaceae); C
+  Q139077139 | issue | 4 | Near-Vessellessness in Ephedra and its Significance
+  Q139106802 | issue | 1 | Wood Anatomy and Relationships of Duckeodendraceae and Goetz
+  Q139119311 | issue | 3 | Wood Anatomy of Papaveraceae, with Comments on Vessel Restri
+  Q139077140 | issue | 11 | Wood Anatomy and Relationships of Lactoridaceae
+  Q139077141 | issue | 6 | Pit Membrane Remnants in Perforation Plates of Primitive Dic
+  Q139106804 | issue | 1 | Wood Anatomy and Stem of Chloranthus; Summary of Wood Anatom
+  Q139106805 | issue | 3 | Wood Anatomy of Selected Cucurbitaceae and its Relationship 
+  Q139077535 | issue | 4 | Wood and Bark Anatomy of Aristolochiaceae: Systematic and Ha
+  Q139119319 | issue | 3 | Wood and Bark Anatomy of Argemone (Papaveraceae)
+  Q139077460 | issue | 3 | Wood and Bark Anatomy of Gnetum gnemon L.
+  Q110444062 | issue | 2 | Secondary Growth and Wood Histology of Welwitschia
+  Q139119320 | issue | 3 | Vessel Origins in Nymphaeaceae: Euryale and Victoria
+  Q139119322 | issue | 11 | Vessels in the Roots of Barclaya rotundifolia (Nymphaeaceae)
+  Q139119323 | issue | 2 | Wood and Bark Anatomy of the African Species of Gnetum
+  Q139119324 | issue | 2 | Wood and Stem Anatomy of Saururaceae with Reference to Ecolo
+  Q139119325 | issue | 6 | Vessel Origin in Cabomba
+  Q139119326 | issue | 9 | Vessels in Brasenia (Cabombaceae): New Perspectives on Vesse
+  Q139119327 | issue | 9 | Vessels in Nelumbo (Nelumbonaceae)
+  Q139077461 | issue | 1 | Wood, Bark and Stem Anatomy of New World Species of Gnetum
+  Q139077463 | issue | 1 | Wood and Bark Anatomy of Lianoid Indomalesian and Asiatic Sp
+  Q139119331 | issue | 4 | Origins and Nature of Vessels in Monocotyledons 2. Juncagina
+  Q139077536 | issue | 1 | Pentaphragma: A Unique Wood and Its Significance
+  Q46232434 | issue | 5 | SEM Studies on Vessels in Ferns. 2. Pteridium
+  Q125687424 | issue | 1 | Origins and Nature of Vessels in Monocotyledons 5. Araceae S
+  Q139119335 | issue | 2 | SEM Studies on Vessels in Ferns. 6. Woodsia ilvensis, With C
+  Q84389934 | issue | 7 | SEM Studies on Vessels of Ferns. 9. Dicranopteris (Gleicheni
+  Q139077538 | issue | 2 | Wood and Bark Anatomy of Caricaceae; Correlations with Syste
+  Q139077539 | issue | 4 | Wood and Stem Anatomy of Petiveria and Rivina (Caryophyllale
+  Q100711189 | issue | 2 | SEM Studies on Vessels in Ferns. 8. Platyzoma
+  Q139119340 | issue | 2 | SEM Studies on Vessels in Ferns. 11. Ophioglossum
+  Q41646331 | issue | 4 | SEM Studies on Vessels in Ferns. 12. Marattiaceae, With Comm
+  Q28958716 | issue | 2 | Vegetative Anatomy and Relationships of Setchellanthus caeru
+  Q139107741 | issue | 1 | Wood, Stem, and Root Anatomy of Basellaceae with Relation to
+  Q139077540 | issue | 2 | Wood and Stem Anatomy of Stegnosperma (Caryophyllales); Phyl
+  Q139119343 | issue | 1 | SEM studies of vessels in ferns: 14. Ceratopteris
+  Q41719480 | issue | 2 | SEM Studies on Vessels in Ferns. 17. Psilotaceae
+  Q28958853 | issue | 1 | Wood and Stem Anatomy of Sarcobatus (Caryophyllales): System
+  Q56610387 | issue | 4 | Stem and Root Anatomical Correlations With Life Form Diversi
+  Q139077542 | issue | 2 | Wood and Stem Anatomy of Rhabdodendraceae is Consistent with
+  Q33931393 | issue | 2 | The Tracheid-Vessel Element Transition in Angiosperms Involv
+  Q100375732 | issue | 2 | Wood Anatomy of Hawaiian and New Guinean Species of Tetramol
+  Q139077465 | issue | 1 | Wood anatomy of Polygonaceae: analysis of a family with exce
+  Q139077466 | issue | 1 | Wood and Stem Anatomy of Woody Amaranthaceae S.S.: Ecology, 
+  Q139077470 | issue | 2 | Lateral Meristems, Successive Cambia and Their Products: A R
+  Q139119354 | issue | 1 | Pit Membrane Remnants in Perforation Plates of Hydrangeales;
+  Q100375789 | issue | 3 | Origin and Nature of Vessels in Monocotyledons. 6 Hanguana (
+  Q139077471 | issue | 3 | Wood Anatomy of Krameriaceae with Comparisons with Zygophyll
+  Q33923083 | issue | 7 | Origins and Nature of Vessels in Monocotyledons. 8. Orchidac
+  Q60697050 | issue | 3 | Logistic Regression in Comparative Wood Anatomy: Tracheid Ty
+  Q139119359 | issue | 2 | Origin and Nature of Vessels in Monocotyledons. 9 Sansevieri
+  Q129167808 | issue | 4 | Scanning Electron Microscope Studies of Cycad Tracheids
+  Q139077472 | issue | 2 | Successive Cambia in Aizoaceae: Products and Process
+  Q125932344 | issue | 1 | Xylem Heterochrony: An Unappreciated Key to Angiosperm Origi
+  Q139077474 | issue | 4 | Caryophyllales: A Key Group for Understanding Wood Anatomy C
+  Q100375496 | issue | 4 | Origins and Nature of Vessels in Monocotyledons. 12. Pit Mem
+  Q112801713 | issue | 3 | Living Cells in Wood. 1. Absence, Scarcity and Histology of 
+  Q112801712 | issue | 4 | Living Cells in Wood. 2. Raylessness: Histology and Evolutio

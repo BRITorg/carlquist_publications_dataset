@@ -38,26 +38,26 @@ This dataset includes the following files:
 The CSV contains 22 fields with many following Citation Style Language (CSL-JSON) and Dublin Core metadata conventions:
 
 - **title** - Publication title (100%)
-- **container-title** - Journal or book name (95%, N/A for standalone books)
+- **container-title** - Journal or book name (98%; N/A for standalone books)
 - **year** - Publication year, YYYY format (100%)
 - **issued** - Full publication date, ISO 8601 (100%)
 - **author** - Author name(s) in "Last, First" format, separated by semicolons (100%)
 - **editor** - Book editor name(s) in "Last, First" format (book chapters only)
-- **publisher** - Publisher name (100% for books)
-- **volume** - Volume number (~90% for journals)
-- **issue** - Issue number (~85% for journals)
-- **page** - Page range (~95%)
+- **publisher** - Publisher name (100% of books and chapters)
+- **volume** - Volume number (100% of journal articles)
+- **issue** - Issue number (63% of journal articles)
+- **page** - Page range (99%)
 - **type** - Publication type: article-journal, book, chapter (100%)
-- **container-ISSN** - Print ISSN (~95% of journal articles)
-- **container-eISSN** - Electronic ISSN (~91% of journal articles)
-- **container-ISBN** - Book identifier (100% for books)
-- **container-OCLC-number** - WorldCat control number (~50% for books)
-- **DOI** - Digital Object Identifier (~80%)
+- **container-ISSN** - Print ISSN (95% of journal articles)
+- **container-eISSN** - Electronic ISSN (91% of journal articles)
+- **container-ISBN** - Book identifier (80% of books and chapters)
+- **container-OCLC-number** - WorldCat control number (20% of books and chapters)
+- **DOI** - Digital Object Identifier (80%)
 - **wikidata-id** - Wikidata identifier (QID) for the publication (100%)
 - **wikidata-url** - Full Wikidata item URL (100%)
 - **openalex-id** - OpenAlex work identifier, Wikidata property P10283 (91%)
 - **openalex-url** - Full OpenAlex record URL (91%)
-- **URL** - Web address (~60%)
+- **URL** - Web address (55%)
 - **language** - ISO 639-1 language code (100%)
 
 See **DATA_DICTIONARY.md** for complete field specifications.
@@ -77,9 +77,9 @@ For proper import instructions and solutions, see **[TROUBLESHOOTING.md](TROUBLE
 
 ## Publication Breakdown
 
-- **Journal Articles:** 323 records (~94%)
-- **Books:** 7 records (~2%)
-- **Book Chapters:** 13 records (~4%)
+- **Journal Articles:** 326 records (94%)
+- **Books:** 7 records (2%)
+- **Book Chapters:** 13 records (4%)
 
 ### Major Publication Venues
 

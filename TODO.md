@@ -5,41 +5,28 @@ remove items as they are done and log the change in CHANGELOG.md. Taxa-specific 
 in `taxa/README.md`.
 
 Written 2026-12-27 for the release after v2.2, probably January 2027. Nothing under
-"Planned", "Data to review" or "On hold" has been applied.
+"Data to review" or "On hold" has been applied.
 
-## Done since v2.2 (commit 3e41646, logged under [Unreleased] in CHANGELOG.md)
+## Done since v2.2 (logged under [Unreleased] in CHANGELOG.md)
 
 - Author and publication counts corrected in the documentation and metadata files.
-- `bump_version.py --check` verifies counts quoted in text.
+- `bump_version.py --check` verifies counts and coverage figures quoted in text, exits
+  nonzero on a mismatch, blocks `--release`, and runs on GitHub on every push to `main`.
 - Q139119369 (Vessels in Monocotyledons 14): volume, issue and pages added, 32(4):493-502.
-
-## Planned: workflow changes
-
-Why: Q139119369 had blank volume/issue/pages from the first commit (2026-02-18) until an
-outside reader reported it. The March 2026 DOI validation compared only title and authors,
-`qs_common.py` omits blank fields without warning, the v2.2 reconciliation did not fill
-the blanks, and `--check` does not enforce the DATA_DICTIONARY rule that journal articles
-have volume and pages.
-
-- [ ] `bump_version.py` (`validate_data`): error when an `article-journal` record has no
-      volume or no page. Q55808962 will fail until its pages are filled in.
-- [ ] `add_publication.py`: warn on blank volume/page in `draft`; in `finalize --write`,
-      refuse unless overridden.
-- [ ] Add a report-only script comparing volume, issue and page with Crossref for every
-      DOI, and add it to the release checklist in CLAUDE.md. Starting point:
-      `notes/crossref_audit.py` (run from the repo root). Use batched queries (40 DOIs per request);
-      one request per DOI got rate-limited (HTTP 429).
-- [ ] Document the new checks in CONTRIBUTING.md and CHANGELOG.md.
-- [ ] Optional: `--check` exits 0 even when it finds mismatches; make it exit nonzero.
+- Missing volume or pages: `--check` fails, and `add_publication.py` warns and refuses to
+  write the row. (Q139119369 had been blank since the first commit because no step checked.)
+- `tools/crossref_compare.py` reports volume, issue and page differences from Crossref.
+- Q55808962 (Scaevola from Tahiti): first page, 469, added.
 
 ## Data to review
 
 Crossref comparison of all 276 records with DOIs, run 2026-12-27. Full output:
 `notes/crossref_audit_2026-12-27.txt`. Check each against the article itself;
-Crossref is not always right.
+Crossref is not always right. Rerun `tools/crossref_compare.py` for a current list, and
+record differences where ours is correct in `notes/crossref_reviewed.csv`.
 
-- [ ] Q55808962, Scaevola from Tahiti (1969), 56(3): pages blank. Crossref has only the
-      first page, 469.
+- [ ] Q55808962, Scaevola from Tahiti (1969), 56(3): only the first page, 469, is recorded.
+      The next article starts on 471, so confirm whether it should be 469-470.
 - [ ] 84 records have a blank issue where Crossref has one (listed in the full output).
 - [ ] 15 records disagree with Crossref:
 

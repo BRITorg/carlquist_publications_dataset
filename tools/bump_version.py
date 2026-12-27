@@ -152,6 +152,12 @@ def validate_data() -> tuple[bool, list[str], list[str]]:
             if pub_type == "chapter" and not container_title:
                 warnings.append(f"Row {i} ({title!r}): chapter missing container-title")
 
+            # Journal articles need a volume and pages; chapters need pages
+            if pub_type == "article-journal" and not row.get("volume", "").strip():
+                errors.append(f"Row {i} ({title!r}): article-journal missing volume")
+            if pub_type in ("article-journal", "chapter") and not row.get("page", "").strip():
+                errors.append(f"Row {i} ({title!r}): {pub_type} missing page")
+
             # 3c. wikidata-id format
             if wikidata_id and not qid_pattern.match(wikidata_id):
                 errors.append(f"Row {i} ({title!r}): invalid wikidata-id {wikidata_id!r} (expected Q followed by digits)")
@@ -220,6 +226,11 @@ PROSE_COUNTS = {
         "journals": [JOURNALS_RE],
         "authors": [r"(\d+) author records", r"(\d+) records: Sherwin Carlquist"],
     },
+    "CLAUDE.md": {
+        "publications": [PUBLICATIONS_RE],
+        "journals": [JOURNALS_RE],
+        "authors": [r"(\d+) author records", r"Author lookup table \((\d+) records"],
+    },
     "docs/collections/carlquist-publications.md": {
         "publications": [PUBLICATIONS_RE],
         "journals": [JOURNALS_RE],
@@ -260,6 +271,110 @@ def check_prose_counts() -> bool:
                 else:
                     print(f"{fname}: {label}={actual[label]} ✓")
     return ok
+
+
+# Coverage quoted outside the README field list. The named groups "n" and "total"
+# (and "pct", where a percentage is given) are compared with the CSV named in the entry.
+# Tuple: (file, pattern, CSV, fields). A row counts if any of the fields is filled in.
+_PCT = r"(?P<pct>\d+)%"
+_OF = r"(?P<n>\d+) of (?:the )?(?P<total>\d+)"
+_PUBS = "carlquist_publications.csv"
+COVERAGE = [
+    ("DATA_DICTIONARY.md", rf"DOIs are present for {_PCT} of records \({_OF}", _PUBS, ["DOI"]),
+    ("DATA_DICTIONARY.md", rf"Wikidata IDs are present for {_PCT} of publication records \({_OF}", _PUBS, ["wikidata-id"]),
+    ("DATA_DICTIONARY.md", rf"against Wikidata\. Coverage: {_PCT} of records \({_OF}", _PUBS, ["wikidata-id"]),
+    ("DATA_DICTIONARY.md", rf"\(OpenAlex ID\)\. Coverage: {_PCT} of records \({_OF}", _PUBS, ["openalex-id"]),
+    ("DATA_DICTIONARY.md", rf"for {_OF} author records", "carlquist_authors.csv", ["wikidata-id"]),
+    ("DATA_DICTIONARY.md", rf"ISBNs or OCLC numbers are present for {_OF} books and book chapters", _PUBS,
+     ["container-ISBN", "container-OCLC-number"]),
+    ("datapackage.json", rf"Digital Object Identifier\.[^\"]*Coverage is {_PCT} \({_OF}", _PUBS, ["DOI"]),
+    ("datapackage.json", rf"OpenAlex work identifier\.[^\"]*Coverage is {_PCT} \({_OF}", _PUBS, ["openalex-id"]),
+    ("CLAUDE.md", rf"\*\*Wikidata IDs:\*\* {_PCT} coverage \({_OF}", _PUBS, ["wikidata-id"]),
+    ("CLAUDE.md", rf"\*\*OpenAlex IDs:\*\* {_PCT} coverage \({_OF}", _PUBS, ["openalex-id"]),
+]
+
+# Wording after a README percentage that limits it to some publication types.
+README_SCOPES = {
+    "": {"article-journal", "book", "chapter"},
+    "of journal articles": {"article-journal"},
+    "of books and chapters": {"book", "chapter"},
+}
+README_TYPES = {"Journal Articles": "article-journal", "Books": "book", "Book Chapters": "chapter"}
+
+
+def percent(n: int, total: int) -> int:
+    """Whole-number percentage, rounding halves up."""
+    return (200 * n + total) // (2 * total) if total else 0
+
+
+def check_coverage() -> bool:
+    """Check coverage percentages and per-type record counts quoted in the documentation."""
+    print("\nChecking coverage figures quoted in text...\n")
+    tables = {}
+    for name in (_PUBS, "carlquist_authors.csv"):
+        with (REPO_ROOT / name).open(encoding="utf-8", newline="") as f:
+            tables[name] = list(csv.DictReader(f))
+    pubs = tables[_PUBS]
+    problems = []
+    checked = 0
+
+    def filled(rows, fields):
+        return sum(any((row[field] or "").strip() for field in fields) for row in rows)
+
+    # README field list: every CSV field must be listed, and every percentage must match.
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    for field in pubs[0]:
+        m = re.search(rf"^- \*\*{re.escape(field)}\*\* - (.+)$", readme, re.MULTILINE)
+        if not m:
+            problems.append(f"README.md: {field} is not in the field list")
+            continue
+        pct = re.search(r"\(~?(\d+)%\s*([^;)]*)", m.group(1))
+        if not pct:
+            if field != "editor":  # described in words: "book chapters only"
+                problems.append(f"README.md: {field} has no coverage percentage")
+            continue
+        scope = pct.group(2).strip()
+        if scope not in README_SCOPES:
+            problems.append(f"README.md: {field} has unrecognized wording {scope!r} (use one of {sorted(README_SCOPES)})")
+            continue
+        rows = [row for row in pubs if row["type"] in README_SCOPES[scope]]
+        n = filled(rows, [field])
+        checked += 1
+        if int(pct.group(1)) != percent(n, len(rows)):
+            problems.append(f"README.md: {field} says {pct.group(1)}%, CSV has {percent(n, len(rows))}% ({n} of {len(rows)})")
+
+    # README publication breakdown by type.
+    for label, pub_type in README_TYPES.items():
+        n = sum(row["type"] == pub_type for row in pubs)
+        m = re.search(rf"^- \*\*{label}:\*\* (\d+) records \(~?(\d+)%\)", readme, re.MULTILINE)
+        checked += 1
+        if not m:
+            problems.append(f"README.md: {label} breakdown not found")
+        elif (int(m.group(1)), int(m.group(2))) != (n, percent(n, len(pubs))):
+            problems.append(f"README.md: {label} says {m.group(1)} ({m.group(2)}%), CSV has {n} ({percent(n, len(pubs))}%)")
+
+    # Individual statements in other files.
+    for fname, pattern, table, fields in COVERAGE:
+        checked += 1
+        label = "/".join(fields)
+        m = re.search(pattern, (REPO_ROOT / fname).read_text(encoding="utf-8"))
+        if not m:
+            problems.append(f"{fname}: {label} coverage not found: {pattern}")
+            continue
+        rows = tables[table]
+        if "books and book chapters" in pattern:
+            rows = [row for row in rows if row["type"] in README_SCOPES["of books and chapters"]]
+        n = filled(rows, fields)
+        quoted = {k: int(v) for k, v in m.groupdict().items()}
+        actual = {"n": n, "total": len(rows), "pct": percent(n, len(rows))}
+        if any(actual[k] != v for k, v in quoted.items()):
+            problems.append(f"{fname}: {label} says {m.group(0)[-60:]!r}, CSV has {n} of {len(rows)} ({actual['pct']}%)")
+
+    for problem in problems:
+        print(f"✗ {problem}")
+    if not problems:
+        print(f"✓ All {checked} coverage figures match the CSVs.")
+    return not problems
 
 
 def check_csv_counts():
@@ -322,18 +437,20 @@ def check_csv_counts():
 
     if not check_prose_counts():
         ok = False
+    if not check_coverage():
+        ok = False
 
     print()
     if ok:
-        print("✓ Record and field counts are consistent.")
+        print("✓ Record counts, field counts and coverage figures are consistent.")
     else:
         print("✗ Count mismatches found — update the files listed above.")
 
     return ok
 
 
-def check_consistency():
-    """Report current version/date values across all files."""
+def check_consistency() -> bool:
+    """Check versions, dates, counts, coverage and data. Returns False if anything is wrong."""
     print("Checking version consistency across files...\n")
     results = {}
 
@@ -399,10 +516,12 @@ def check_consistency():
     else:
         print(f"✗ DATE MISMATCH: {dates_iso}")
 
-    check_csv_counts()
+    counts_ok = check_csv_counts()
 
     passed, errors, warnings = validate_data()
     print_validation_report(passed, errors, warnings)
+
+    return len(versions) == 1 and len(dates_iso) == 1 and counts_ok and passed
 
 
 
@@ -533,18 +652,12 @@ def release(version: str, yes: bool = False):
         sys.exit(1)
     print(f"✓ Metadata files are at version {version}.")
 
-    # Run consistency check
+    # Consistency and data validation: any failure blocks the release
     print()
-    check_consistency()
-
-    # Hard validation block for release
-    print()
-    passed, errors, warnings = validate_data()
-    print_validation_report(passed, errors, warnings)
-    if not passed:
-        print("✗ Release blocked: resolve all validation errors first.")
+    if not check_consistency():
+        print("✗ Release blocked: resolve the problems marked ✗ above first.")
         sys.exit(1)
-    print("✓ Data validation passed — proceeding with release.")
+    print("✓ All checks passed — proceeding with release.")
 
     # 2. Extract CHANGELOG notes
     print()
@@ -616,8 +729,7 @@ if __name__ == "__main__":
         sys.exit(0)
 
     if args[0] == "--check":
-        check_consistency()
-        sys.exit(0)
+        sys.exit(0 if check_consistency() else 1)
 
     if args[0] == "--validate":
         passed, errors, warnings = validate_data()

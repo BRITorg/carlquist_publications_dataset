@@ -61,6 +61,10 @@ Crossref is not always right.
 | Q139107740 | Gnetales summary (1996) | issue | 6 | S6 | Supplement; pages are S58-S76 |
 | Q139077381 | Schisandraceae (1999) | volume | 19 | 18 | |
 
+- [ ] DOI coverage is documented as about 40% but is 80% (276 of 346 records; 194 of 253
+      before 2000, 82 of 93 from 2000 on). Correct `README.md` (DOI field),
+      `DATA_DICTIONARY.md` (coverage notes) and `datapackage.json` (DOI description), and
+      recheck the ISSN and eISSN percentages in `README.md`.
 - [ ] Wikidata: Q139119369 also lacks volume (P478), issue (P433) and pages (P304). Carry
       over any other corrections above. Jason submits Wikidata edits himself.
 
@@ -76,3 +80,9 @@ Crossref is not always right.
       page, and its table of contents for chapters credited to any of the three.
 - [ ] Decide whether to credit, in the changelog, the reader who reported this and the
       Q139119369 gap by email on 2026-12-27.
+
+## Ideas for later
+
+- Link publications to specimen records at BRIT and other herbaria.
+- Example SPARQL queries for exploring the data through Wikidata.
+- Related datasets, such as specimens and field notes.

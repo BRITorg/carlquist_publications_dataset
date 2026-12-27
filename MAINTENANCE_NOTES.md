@@ -179,7 +179,7 @@ level yields a pattern matching a literal backslash, and `frictionless` then fai
   add_publication.py …`.
 - `tools/bump_version.py`'s `FILES` dict covers `CITATION.cff`, `README.md`,
   `DATA_DICTIONARY.md`, `dataset_metadata.json`, `.zenodo.json` and
-  `datapackage.json`. It does **not** touch `CLAUDE.md`, `DATASET_PROFILE.md` or this
+  `datapackage.json`. It does **not** touch `CLAUDE.md` or this
   file, so their version and count lines drift unless updated by hand. `CLAUDE.md`
   was two releases stale when v2.2 was prepared.
 - **The Publications Explorer is not built from this repo.** It lives in

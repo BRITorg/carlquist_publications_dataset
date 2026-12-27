@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   same correction to the author table's record count, title or description.
 - `datapackage.json`, `.zenodo.json` and `CITATION.cff`: descriptions still said 344
   publications; corrected to 346.
+- `README.md`, `DATA_DICTIONARY.md` and `datapackage.json`: DOI coverage was given as
+  about 40%; it is 80% (276 of 346 records).
+- `README.md`: ISSN and eISSN coverage corrected from about 80% and 40% to 95% and 91%
+  of journal articles (310 and 296 of 326).
 - `tools/bump_version.py --check` now also verifies the publication, journal and
   author counts quoted in descriptive text, which is how the errors above went
   unnoticed. Previously it checked only a few specific count fields.

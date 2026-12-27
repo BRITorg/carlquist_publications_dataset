@@ -187,7 +187,7 @@
             "name": "DOI",
             "title": "DOI",
             "type": "string",
-            "description": "Digital Object Identifier. Format: 10.####/suffix. Coverage is approximately 40%; stronger for post-2000 publications."
+            "description": "Digital Object Identifier. Format: 10.####/suffix. Coverage is 80% (276 of 346); stronger for post-2000 publications."
           },
           {
             "name": "wikidata-id",

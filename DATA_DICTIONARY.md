@@ -312,7 +312,7 @@ Lookup table of all authors appearing in the publications dataset, with name var
 
 ### Completeness
 - All records include: title, author, year, issued date, type, and language
-- DOIs are present for approximately 40% of records (varies by publication era)
+- DOIs are present for 80% of records (276 of 346; varies by publication era)
 - Wikidata IDs are present for 100% of publication records (346 of 346)
 - Wikidata IDs are present for all 48 journals and for 42 of the 72 author records
 - ISBNs and OCLC numbers primarily available for books (14 book records)

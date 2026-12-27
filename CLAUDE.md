@@ -23,6 +23,8 @@ by hand as part of the release, or it silently falls behind.
 | `DATA_DICTIONARY.md` | Field definitions and metadata documentation |
 | `MAINTENANCE_NOTES.md` | Gotchas: Wikidata/OpenAlex traps, CSV hazards, source reliability |
 | `CHANGELOG.md` | Version history (Keep a Changelog format) |
+| `TODO.md` | Open work and data questions; read before starting a new version |
+| `notes/` | Supporting material for `TODO.md` (Crossref comparison script and results) |
 | `CITATION.cff` | Machine-readable citation (CFF 1.2.0) |
 | `dataset_metadata.json` | Technical metadata |
 | `.zenodo.json` | Zenodo deposit metadata |
@@ -67,6 +69,7 @@ Use `bump_version.py` to handle steps 2–3 automatically.
 4. Add a detailed entry to `CHANGELOG.md` under the new version heading
 
 ### Before publishing to Zenodo:
+- [ ] `TODO.md` reviewed: items for this version done or deliberately deferred
 - [ ] All version-tracked fields are consistent (run `python3 tools/bump_version.py --check`)
 - [ ] `frictionless validate datapackage.json` passes with no errors
 - [ ] `CHANGELOG.md` has an entry for this version with meaningful descriptions
